@@ -1,4 +1,3 @@
-import { NotificationButton } from '@front/popup/components/NotificationButton';
 import { APP_NAME } from '@src/shared/constants/text';
 import { Settings } from 'lucide-react';
 const PopupHeader = () => {
@@ -9,10 +8,7 @@ const PopupHeader = () => {
         <h3 className="text-2xl font-semibold tracking-tight scroll-m-20">
           {APP_NAME}
         </h3>
-        <div className="flex items-center gap-2">
-          <NotificationButton />
-          <Settings className="cursor-pointer" onClick={goToOption} />
-        </div>
+        <Settings className="cursor-pointer" onClick={goToOption} />
       </div>
     </>
   );

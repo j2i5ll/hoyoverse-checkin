@@ -18,7 +18,6 @@ import getGameRecordCard from '@src/shared/api/getGameRecordCard';
 import { ApiRetCode } from '@src/shared/constants/api-ret-code';
 import { GameId, GameKey } from '@src/shared/constants/game';
 import { resolveDisplayName } from '@src/shared/utils/accountIdentifier';
-import { httpBE } from '@src/shared/utils/http';
 import {
   EnergyInfo,
   AccountInfoType,
@@ -29,11 +28,7 @@ import {
   ResourceInfo,
   StaminaInfo,
 } from '@src/types';
-import {
-  QueryClient,
-  queryOptions,
-  infiniteQueryOptions,
-} from '@tanstack/react-query';
+import { QueryClient, queryOptions } from '@tanstack/react-query';
 
 // 계정 상태 조회
 export const accountStatusQuery = ({
@@ -218,30 +213,5 @@ export const currentResourceQuery = ({
     queryKey: ['currentResource', ...targetList],
     refetchOnWindowFocus: false,
     throwOnError: true,
-  });
-};
-
-export const notificationListQuery = (size = 10) => {
-  return infiniteQueryOptions({
-    queryFn: async ({ pageParam }) => {
-      const res = await httpBE(
-        `/functions/v1/notifications?page=${pageParam}&size=${size}`,
-        {
-          method: 'GET',
-        },
-      );
-      return res.data;
-    },
-    queryKey: ['notifications', size],
-    select: (data) => {
-      return data.pages.map((page) => page.notifications).flat();
-    },
-    initialPageParam: 1,
-    getNextPageParam: (lastPage) => {
-      if (lastPage.notifications.length < size) {
-        return undefined;
-      }
-      return lastPage.page + 1;
-    },
   });
 };

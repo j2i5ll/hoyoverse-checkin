@@ -6,7 +6,6 @@ import {
 import CheckInHome from '@front/popup/pages/CheckInHome';
 import ResourceHome from '@front/popup/pages/ResourceHome';
 import SelectCharacter from '@front/popup/pages/SelectCharacter';
-import Notification from '@front/popup/pages/Notification';
 import Popup from '@front/popup/Popup';
 import { GameKey } from '@src/shared/constants/game';
 import {
@@ -49,11 +48,6 @@ const routeList: RouteObject[] = [
             loader: () => ({ title: '캐릭터 선택' }),
           },
         ],
-      },
-      {
-        path: '/notice',
-        element: <Notification />,
-        loader: () => ({ title: '알림' }),
       },
     ],
   },

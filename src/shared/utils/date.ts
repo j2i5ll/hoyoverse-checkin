@@ -47,23 +47,3 @@ export const diffHours = (date1: Date, date2: Date) => {
 
   return hourDifference; // 시간 차이 반환
 };
-
-export const timeAgo = (date: string | Date, lang: string) => {
-  const rtf = new Intl.RelativeTimeFormat(lang, { numeric: 'auto' }); // 'ko'는 한국어 설정
-  const now = new Date();
-  const diff = now.getTime() - new Date(date).getTime(); // 밀리초 차이 계산
-
-  const seconds = Math.floor(diff / 1000);
-  const minutes = Math.floor(seconds / 60);
-  const hours = Math.floor(minutes / 60);
-  const days = Math.floor(hours / 24);
-  const months = Math.floor(days / 30);
-  const years = Math.floor(days / 365);
-
-  if (seconds < 60) return rtf.format(-seconds, 'second');
-  if (minutes < 60) return rtf.format(-minutes, 'minute');
-  if (hours < 24) return rtf.format(-hours, 'hour');
-  if (days < 30) return rtf.format(-days, 'day');
-  if (months < 12) return rtf.format(-months, 'month');
-  return rtf.format(-years, 'year');
-};
