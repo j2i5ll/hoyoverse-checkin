@@ -12,7 +12,7 @@ function GameList({ t }: WithTranslation) {
     setSelectedGameActId(actId);
   };
   return (
-    <div className="flex flex-row gap-x-8">
+    <div className="flex flex-row flex-wrap justify-center gap-6">
       {GAME_INFO_LIST.map((game) => (
         <GameIcon
           src={game.icon}

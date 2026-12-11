@@ -10,7 +10,7 @@ import { ErrorMessageKey } from '@src/shared/constants/api-ret-code';
 import { i18n } from '@background/i18n';
 import { injectable } from 'tsyringe';
 import { captureApiException } from '@src/shared/utils/sentry';
-import { GameActId, GameKey } from '@src/shared/constants/game';
+import { GameSignGameHeader } from '@src/shared/constants/game';
 import { CheckInError } from '@src/shared/error';
 import { ga } from '@src/shared/ga';
 import { TooManyRequestsError } from '@src/shared/errors/TooManyRequestsError';
@@ -43,9 +43,10 @@ export class CallCheckInApiService implements CallCheckInApiUsecase {
       }
 
       const { actId, checkInAPIUrl, ltoken, ltuid } = checkInTarget;
-      const headers = {};
-      if (actId === GameActId[GameKey.ZZZ]) {
-        headers['x-rpc-signgame'] = 'zzz';
+      const headers: Record<string, string> = {};
+      const signGame = GameSignGameHeader[actId];
+      if (signGame) {
+        headers['x-rpc-signgame'] = signGame;
       }
 
       try {

@@ -7,6 +7,8 @@
   "testRegex": "\\.spec\\.ts$",
   "setupFiles": ["reflect-metadata"],
   "moduleNameMapper": {
+    "^@assets/(.*)\\.(png|jpe?g|webp|svg)$": "<rootDir>/__mocks__/fileMock.ts",
+    "^@assets/(.*)$": "<rootDir>/src/assets/$1",
     "^@background/(.*)$": "<rootDir>/src/apps/background/$1",
     "^@src/(.*)$": "<rootDir>/src/$1",
     "^@apps/(.*)$": "<rootDir>/src/apps/$1",

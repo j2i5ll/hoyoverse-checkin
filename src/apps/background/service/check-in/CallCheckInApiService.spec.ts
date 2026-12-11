@@ -1,4 +1,5 @@
 import { CallCheckInApiService } from './CallCheckInApiService';
+import { GameActId, GameKey } from '@src/shared/constants/game';
 
 jest.mock('@src/shared/utils/http', () => ({
   httpWithCookie: jest.fn(),
@@ -63,5 +64,34 @@ describe('CallCheckInApiService 호출 간 딜레이', () => {
     await service.execute(targets);
 
     expect(mockHttpWithCookie).toHaveBeenCalledTimes(1);
+  });
+
+  it('쁘띠플래닛 체크인 요청 시 x-rpc-signgame: hyg 헤더를 포함한다', async () => {
+    mockHttpWithCookie.mockResolvedValue({
+      retcode: 0,
+      message: 'ok',
+      data: { gt_result: {} },
+    });
+
+    const service = new CallCheckInApiService();
+    await service.execute([
+      {
+        actId: GameActId[GameKey.PetitPlanet],
+        checkInAPIUrl:
+          'https://sg-act-public-api.hoyolab.com/event/luna/hyg/os/sign',
+        ltoken: 'tok1',
+        ltuid: 'uid1',
+      },
+    ]);
+
+    expect(mockHttpWithCookie).toHaveBeenCalledWith(
+      'https://sg-act-public-api.hoyolab.com/event/luna/hyg/os/sign?lang=ko-kr',
+      expect.objectContaining({
+        method: 'POST',
+        body: JSON.stringify({ act_id: GameActId[GameKey.PetitPlanet] }),
+        headers: { 'x-rpc-signgame': 'hyg' },
+      }),
+      { ltoken: 'tok1', ltuid: 'uid1' },
+    );
   });
 });

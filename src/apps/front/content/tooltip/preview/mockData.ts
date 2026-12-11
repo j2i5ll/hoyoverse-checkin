@@ -42,6 +42,15 @@ export const mockGameRoles: GameRoleType[] = [
     region: 'asia01',
     level: 88,
   },
+  {
+    gameId: GameId.PetitPlanet, // 10
+    gameName: '쁘띠플래닛',
+    gameRoleId: '900123456',
+    nickname: '행성 개척자',
+    regionName: 'Asia Server',
+    region: 'os_asia',
+    level: 15,
+  },
 ];
 
 // 원신은 이미 등록된 것으로 시뮬레이션

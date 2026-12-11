@@ -67,7 +67,7 @@ export function TooltipPreviewApp() {
       index: '03',
       title: 'SelectGameAccountCard (다중 계정)',
       description:
-        '로그인된 계정의 원신, 스타레일, ZZZ, 붕괴3rd 캐릭터 조회 및 일괄 등록 팝업',
+        '로그인된 계정의 원신, 스타레일, ZZZ, 붕괴3rd, 쁘띠플래닛 캐릭터 조회 및 일괄 등록 팝업',
       category: 'register' as const,
       categoryLabel: '계정 선택',
       render: () => (

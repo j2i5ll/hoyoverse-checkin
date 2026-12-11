@@ -1,5 +1,17 @@
-export const getCurrentActId = () => {
-  return new URL(window.location.href).searchParams.get('act_id') ?? '';
+export const getCurrentActId = (href = window.location.href) => {
+  const url = new URL(href);
+  const searchActId = url.searchParams.get('act_id');
+  if (searchActId) {
+    return searchActId;
+  }
+
+  const hashQueryIndex = url.hash.indexOf('?');
+  if (hashQueryIndex !== -1) {
+    const hashParams = new URLSearchParams(url.hash.slice(hashQueryIndex + 1));
+    return hashParams.get('act_id') ?? '';
+  }
+
+  return '';
 };
 export const getUrlLocale = () => {
   const browserLocale = navigator.language;

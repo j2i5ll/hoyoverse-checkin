@@ -1,10 +1,26 @@
 import { GameItemType } from '@src/types';
+import petitPlanetIcon from '@assets/img/petit_planet.jpg';
+
+const resolveAssetUrl = (assetPath: string) => {
+  if (
+    assetPath.startsWith('http://') ||
+    assetPath.startsWith('https://') ||
+    assetPath.startsWith('data:')
+  ) {
+    return assetPath;
+  }
+  if (typeof chrome !== 'undefined' && chrome.runtime?.getURL) {
+    return chrome.runtime.getURL(assetPath.replace(/^\//, ''));
+  }
+  return assetPath;
+};
 
 export enum GameKey {
   Genshin = 'Genshin',
   Starrail = 'Starrail',
   Honkai = 'Honkai',
   ZZZ = 'Zzz',
+  PetitPlanet = 'PetitPlanet',
 }
 
 export const GameId = {
@@ -12,6 +28,7 @@ export const GameId = {
   [GameKey.Starrail]: 6,
   [GameKey.Honkai]: 1,
   [GameKey.ZZZ]: 8,
+  [GameKey.PetitPlanet]: 10,
 };
 
 export const GameBiz = {
@@ -19,13 +36,21 @@ export const GameBiz = {
   [GameKey.Starrail]: 'hkrpg_global',
   [GameKey.Honkai]: 'honkai', // 사용되지 않음.
   [GameKey.ZZZ]: 'nap_global',
+  [GameKey.PetitPlanet]: 'hyg_global',
 };
 export const GameActId = {
   [GameKey.Genshin]: 'e202102251931481',
   [GameKey.Starrail]: 'e202303301540311',
   [GameKey.Honkai]: 'e202110291205111',
   [GameKey.ZZZ]: 'e202406031448091',
+  [GameKey.PetitPlanet]: 'e202611201450041',
 };
+
+export const GameSignGameHeader: Partial<Record<string, string>> = {
+  [GameActId[GameKey.ZZZ]]: 'zzz',
+  [GameActId[GameKey.PetitPlanet]]: 'hyg',
+};
+
 export const GAME_INFO_LIST: GameItemType[] = [
   {
     name: 'game.genshin',
@@ -68,6 +93,19 @@ export const GAME_INFO_LIST: GameItemType[] = [
       'https://act.hoyolab.com/bbs/event/signin-bh3/index.html?act_id=',
     checkInAPIUrl: 'https://sg-public-api.hoyolab.com/event/mani/sign',
     infoUrl: 'https://sg-public-api.hoyolab.com/event/mani/info?act_id=',
+    resourceCheckable: false,
+    accountList: [],
+  },
+  {
+    name: 'game.petit_planet',
+    icon: resolveAssetUrl(petitPlanetIcon),
+    actId: GameActId.PetitPlanet,
+    checkInUrl:
+      'https://act.hoyolab.com/planet/mx-community/signin/index.html?bbs_theme=dark&bbs_theme_device=1#/pages/index?biz=planet&act_id=',
+    checkInAPIUrl:
+      'https://sg-act-public-api.hoyolab.com/event/luna/hyg/os/sign',
+    infoUrl:
+      'https://sg-act-public-api.hoyolab.com/event/luna/hyg/os/info?act_id=',
     resourceCheckable: false,
     accountList: [],
   },

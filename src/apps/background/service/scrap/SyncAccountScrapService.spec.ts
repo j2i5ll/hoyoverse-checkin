@@ -76,18 +76,29 @@ describe('SyncAccountScrapService', () => {
     expect(mockHsrService.execute).not.toHaveBeenCalled();
   });
 
-  it('미지원 게임(붕괴3rd 등) 전달 시 스크랩 서비스를 호출하지 않고 성공 반환한다', async () => {
+  it('미지원 게임(붕괴3rd, 쁘띠플래닛 등) 전달 시 스크랩 서비스를 호출하지 않고 성공 반환한다', async () => {
+    const consoleWarnSpy = jest
+      .spyOn(console, 'warn')
+      .mockImplementation(() => {});
     const service = createService();
 
-    const output = await service.execute({
+    const honkaiOutput = await service.execute({
       actId: GameActId[GameKey.Honkai],
       token: sampleToken,
     });
+    const petitPlanetOutput = await service.execute({
+      actId: GameActId[GameKey.PetitPlanet],
+      token: sampleToken,
+    });
 
-    expect(output).toEqual({ success: true });
+    expect(honkaiOutput).toEqual({ success: true });
+    expect(petitPlanetOutput).toEqual({ success: true });
     expect(mockGenshinService.execute).not.toHaveBeenCalled();
     expect(mockHsrService.execute).not.toHaveBeenCalled();
     expect(mockZzzService.execute).not.toHaveBeenCalled();
+    expect(consoleWarnSpy).not.toHaveBeenCalled();
+
+    consoleWarnSpy.mockRestore();
   });
 
   it('여러 계정이 동시에 요청되어도 순차적으로 실행된다', async () => {

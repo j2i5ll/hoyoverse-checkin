@@ -54,7 +54,8 @@ export class SyncAccountScrapService implements SyncAccountScrapUsecase {
           await this.genshinScrapGameDataService.execute({ token });
           break;
         case GameActId[GameKey.Honkai]:
-          // 붕괴3rd는 현재 스크랩을 지원하지 않음
+        case GameActId[GameKey.PetitPlanet]:
+          // 붕괴3rd, 쁘띠플래닛은 현재 스크랩을 지원하지 않음
           break;
         default:
           console.warn(

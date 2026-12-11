@@ -5,6 +5,7 @@ export default {
       'game.honkai:star_rail': '붕괴: 스타레일',
       'game.honkai3rd': '붕괴3rd',
       'game.zzz': '젠레스 존 제로',
+      'game.petit_planet': '쁘띠플래닛',
       'content.checking_account_status': '계정 상태를 확인중입니다.',
       'content.need_login': 'HoYoLAB 로그인이 필요합니다',
       'content.need_login_to_register':
@@ -13,7 +14,7 @@ export default {
       'content.confirm_add_email': '<b>{{email}}</b> 계정을 등록하시겠습니까?',
       'content.not_supported_game': '아직 지원하지 않는 게임입니다.',
       'content.supported_games_desc':
-        '원신, 스타레일, 붕괴3rd, 젠레스 존 제로 출석체크를 지원합니다.',
+        '원신, 스타레일, 붕괴3rd, 젠레스 존 제로, 쁘띠플래닛 출석체크를 지원합니다.',
       'content.select_game_accounts':
         '<b>{{email}}</b>의 게임 계정을 선택하세요.',
       'content.already_registered': '등록됨',
@@ -117,6 +118,7 @@ export default {
       'game.honkai:star_rail': 'Honkai: Star Rail',
       'game.honkai3rd': 'Honkai Impact 3rd',
       'game.zzz': 'Zenless Zone Zero',
+      'game.petit_planet': 'Petit Planet',
       'content.checking_account_status': 'Checking account status...',
       'content.need_login': 'HoYoLAB Login Required',
       'content.need_login_to_register':
@@ -126,7 +128,7 @@ export default {
         'Do you want to register the <b>{{email}}</b> account?',
       'content.not_supported_game': 'This game is not yet supported.',
       'content.supported_games_desc':
-        'Supports check-in for Genshin Impact, Honkai: Star Rail, Honkai Impact 3rd, and Zenless Zone Zero.',
+        'Supports check-in for Genshin Impact, Honkai: Star Rail, Honkai Impact 3rd, Zenless Zone Zero, and Petit Planet.',
       'content.select_game_accounts':
         'Select game accounts for <b>{{email}}</b>.',
       'content.already_registered': 'Registered',
@@ -233,6 +235,7 @@ export default {
       'game.honkai:star_rail': '崩壊：スターレイル',
       'game.honkai3rd': '崩壊3rd',
       'game.zzz': 'ゼンレスゾーンゼロ',
+      'game.petit_planet': 'プチプラネット',
       'content.checking_account_status': 'アカウント状況を確認中...',
       'content.need_login': 'HoYoLABへのログインが必要です',
       'content.need_login_to_register':
@@ -242,7 +245,7 @@ export default {
         '<b>{{email}}</b> のアカウントを登録しますか？',
       'content.not_supported_game': 'まだサポートされていないゲームです。',
       'content.supported_games_desc':
-        '原神、崩壊：スターレイル、崩壊3rd、ゼンレスゾーンゼロのログインボーナスに対応しています。',
+        '原神、崩壊：スターレイル、崩壊3rd、ゼンレスゾーンゼロ、プチプラネットのログインボーナスに対応しています。',
       'content.select_game_accounts':
         '<b>{{email}}</b>のゲームアカウントを選択してください。',
       'content.already_registered': '登録済み',
@@ -345,6 +348,7 @@ export default {
       'game.honkai:star_rail': '崩坏：星穹铁道',
       'game.honkai3rd': 'Honkai Impact 3rd',
       'game.zzz': '絕區零',
+      'game.petit_planet': '星布谷地',
       'content.checking_account_status': '正在检查账户状态...',
       'content.need_login': '需要登录 HoYoLAB',
       'content.need_login_to_register':
@@ -353,7 +357,7 @@ export default {
       'content.confirm_add_email': '您确定要注册 <b>{{email}}</b> 账户吗？',
       'content.not_supported_game': '尚未支持此游戏。',
       'content.supported_games_desc':
-        '支持原神、崩坏：星穹铁道、崩坏3、绝区零的签到。',
+        '支持原神、崩坏：星穹铁道、崩坏3、绝区零、星布谷地的签到。',
       'content.select_game_accounts': '请选择<b>{{email}}</b>的游戏账户。',
       'content.already_registered': '已注册',
       'content.all_accounts_registered': '所有游戏账户均已完成注册。',
