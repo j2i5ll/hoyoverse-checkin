@@ -13,7 +13,10 @@ ga.init('bg');
 initSentry();
 
 // 확장 프로그램 삭제 시 피드백 폼으로 리다이렉트
-chrome.runtime.setUninstallURL(import.meta.env.VITE_UNINSTALL_FEEDBACK_URL);
+const uninstallFeedbackUrl = import.meta.env.VITE_UNINSTALL_FEEDBACK_URL;
+if (uninstallFeedbackUrl) {
+  chrome.runtime.setUninstallURL(uninstallFeedbackUrl);
+}
 
 // 확장 프로그램 설치 시 onboarding 페이지로 이동
 chrome.runtime.onInstalled.addListener((details) => {
